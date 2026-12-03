@@ -240,6 +240,14 @@ button:focus-visible {
   transform: rotateY(180deg);
 }
 
+/* Mouse очиход картыг эргүүлнэ (hover-той төхөөрөмж дээр).
+   Утас болон keyboard дээр "Мэдээлэл харах" товч хэвээр ажиллана. */
+@media (hover: hover) {
+  .card:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
 .face {
   position: absolute;
   top: 0;
