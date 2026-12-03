@@ -3,105 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лаб 05: МХТС IT клуб — Responsive загвар — Б. Өнөмөнх</title>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <title>Лаб 05: Responsive хувийн хуудас — Б. Өнөмөнх</title>
+  <style>
+    /* Desktop / Tablet / Phone товчоор page.html-ийг тухайн өргөнөөр харуулна.
+       Жинхэнэ хуудас нь page.html + style.css дотор байна. */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: #dfe5ec;
+      font-family: "Golos Text", Arial, sans-serif;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+    }
+
+    .toolbar button {
+      padding: 8px 22px;
+      border: 1px solid #c3ccd9;
+      border-radius: 20px;
+      background-color: #f4f6f9;
+      color: #5a6478;
+      font-family: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .toolbar button.active {
+      background-color: #1f5fa8;
+      border-color: #1f5fa8;
+      color: white;
+      font-weight: 600;
+    }
+
+    .stage {
+      display: flex;
+      justify-content: center;
+      padding-bottom: 16px;
+    }
+
+    #frame {
+      box-sizing: content-box;
+      width: 100%;
+      max-width: 100%;
+      height: calc(100vh - 70px);
+      border: 0 solid #14213a;
+      background-color: white;
+      transition: width 0.3s;
+    }
+
+    #frame.framed {
+      border-width: 8px;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(20, 33, 58, 0.35);
+    }
+  </style>
 </head>
 <body>
 
-  <header class="site-header">
-    <a class="logo" href="#hero">Өнөмөнх</a>
-    <nav>
-      <ul>
-        <li><a href="#tukhai">Тухай</a></li>
-        <li><a href="#lab">Лаб</a></li>
-        <li><a href="#chadvar">Чадвар</a></li>
-        <li><a href="#kholboo">Холбоо</a></li>
-      </ul>
-    </nav>
-  </header>
+  <div class="toolbar">
+    <button type="button" data-width="100%" class="active">Desktop</button>
+    <button type="button" data-width="768px">Tablet</button>
+    <button type="button" data-width="375px">Phone</button>
+  </div>
 
-  <main>
+  <div class="stage">
+    <iframe id="frame" src="page.html" title="Лаб 05 хуудас"></iframe>
+  </div>
 
-    <section class="hero" id="hero">
-      <div class="hero-text">
-        <p class="badge">ШУТИС-ийн кибер аюулгүй байдлын оюутан</p>
-        <h1>Системийг хэрхэн хамгаалахыг сурч байна</h1>
-        <p>Хуваарь гаргаж, юмыг цэгцтэй байлгах дуртай. Чөлөөт цагаараа Roblox видео засварлаж, Linux сервер тохируулж туршдаг.</p>
-      </div>
-      <div class="status-card">
-        <h2>Одоогийн төлөв</h2>
-        <ul>
-          <li><strong>Сурч байна:</strong> Flexbox, Grid, Responsive</li>
-          <li><strong>Туршиж байна:</strong> Linux сервер</li>
-          <li><strong>Уншиж байна:</strong> Тархи хэрхэн суралцдаг тухай ном</li>
-        </ul>
-      </div>
-    </section>
+  <script>
+    var frame = document.getElementById('frame');
+    var buttons = document.querySelectorAll('.toolbar button');
 
-    <section id="tukhai">
-      <h2 class="title">Юу хийдэг вэ</h2>
-      <div class="cards">
-        <article class="card">
-          <h3>Кибер аюулгүй байдал</h3>
-          <p>Системийг хамгаалахад цэгцтэй, дэс дараатай байх чанар хэрэгтэй гэж боддог. Энэ мэргэжлийг тийм учраас сонгосон.</p>
-        </article>
-        <article class="card">
-          <h3>Контент бүтээх</h3>
-          <p>Roblox тоглоомын YouTube видео бүтээж, засварлана. Видео бүр өөрийн гэсэн хуваарьтай.</p>
-        </article>
-        <article class="card">
-          <h3>Linux ба сервер</h3>
-          <p>Linux систем, сервер тохируулж туршиж үздэг. Эвдэж, засаж байж сурдаг.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="lab">
-      <h2 class="title">Лабораторийн ажлууд</h2>
-      <div class="labs">
-        <a class="lab-card" href="../index.html">
-          <h3>Лаб 01</h3>
-          <p>CV хуудас</p>
-        </a>
-        <a class="lab-card" href="../lab02/index.html">
-          <h3>Лаб 02</h3>
-          <p>IT клубын элсэлтийн анкет</p>
-        </a>
-        <a class="lab-card" href="../lab03/index.html">
-          <h3>Лаб 03</h3>
-          <p>Анкетын загвар засвар</p>
-        </a>
-        <a class="lab-card" href="../lab04/index.html">
-          <h3>Лаб 04</h3>
-          <p>Flexbox ба Grid layout</p>
-        </a>
-        <a class="lab-card current" href="#hero">
-          <h3>Лаб 05</h3>
-          <p>Responsive хуудас. Яг одоо үзэж байгаа хуудас.</p>
-        </a>
-      </div>
-    </section>
-
-    <section id="chadvar">
-      <h2 class="title">Чадварууд</h2>
-      <ul class="chips">
-        <li>Англи хэл</li>
-        <li>Контент бүтээх</li>
-        <li>Цаг төлөвлөлт</li>
-        <li>HTML, CSS</li>
-        <li>Git ба GitHub</li>
-      </ul>
-    </section>
-
-  </main>
-
-  <footer id="kholboo">
-    <h2>Холбоо барих</h2>
-    <p>GitHub: <a href="https://github.com/UnU-web">UnU-web</a></p>
-    <p>И-мэйл: <a href="mailto:UnuuBataa7@gmail.com">UnuuBataa7@gmail.com</a></p>
-    <p class="credit">Бэлтгэсэн: Б. Өнөмөнх (B251870080), ШУТИС-МХТС<br>Веб зохиомж хичээлийн лаборатори 05, © 2026</p>
-  </footer>
-
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        buttons.forEach(function (x) { x.classList.remove('active'); });
+        b.classList.add('active');
+        var w = b.getAttribute('data-width');
+        frame.style.width = w;
+        frame.classList.toggle('framed', w !== '100%');
+      });
+    });
+  </script>
 </body>
 </html>

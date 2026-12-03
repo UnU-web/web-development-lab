@@ -1,9 +1,8 @@
 /* ==============================
-   Лаб 05 — Responsive хувийн хуудас
-   index.html-ийн бүтцэд зориулж шинээр бичсэн CSS.
+   Лаб 05 — Responsive хувийн хуудас (Б. Өнөмөнх)
    Desktop: 992px-ээс дээш (үндсэн CSS)
-   Tablet:  600px - 991px
-   Mobile:  599px ба түүнээс бага
+   Tablet:  601px - 991px
+   Phone:   600px ба түүнээс бага
    Өнгө: хөх #1f5fa8, ногоон #2e8b57, шар #f2b632
    Фонт: Rubik (гарчиг), Golos Text (үндсэн текст)
    ============================== */
@@ -14,7 +13,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;   /* sticky header холбоосыг далдлахгүй */
+  scroll-padding-top: 80px;
 }
 
 body {
@@ -42,10 +41,6 @@ ul {
   list-style: none;
 }
 
-a {
-  color: #1f5fa8;
-}
-
 /* ===== HEADER + NAV — Flexbox ===== */
 .site-header {
   position: sticky;
@@ -68,6 +63,18 @@ a {
   text-decoration: none;
 }
 
+.menu-btn {
+  display: none;               /* зөвхөн Phone дээр харагдана */
+  background: transparent;
+  color: white;
+  border: 2px solid #8fb2e3;
+  border-radius: 8px;
+  font-size: 22px;
+  line-height: 1;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
 .site-header nav ul {
   display: flex;
   gap: 6px;
@@ -85,7 +92,7 @@ a {
   background-color: #1f5fa8;
 }
 
-/* ===== Үндсэн хэсгийн өргөн ===== */
+/* ===== Үндсэн хэсэг ===== */
 main {
   max-width: 1100px;
   margin: 0 auto;
@@ -97,11 +104,11 @@ main section {
 }
 
 .title {
+  display: inline-block;
   font-size: 26px;
   color: #1f5fa8;
   padding-bottom: 8px;
   border-bottom: 3px solid #f2b632;
-  display: inline-block;
   margin-bottom: 20px;
 }
 
@@ -179,9 +186,9 @@ main section {
 }
 
 .card p {
+  margin: 0;
   color: #5a6478;
   font-size: 15px;
-  margin: 0;
 }
 
 .card:hover {
@@ -226,7 +233,7 @@ main section {
   border-color: #2e8b57;
 }
 
-/* ===== Чадварууд — Flexbox chips ===== */
+/* ===== Чадварууд — Flexbox ===== */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -301,8 +308,8 @@ footer a {
 }
 
 
-/* ----- MOBILE: 599px ба түүнээс бага ----- */
-@media (max-width: 599px) {
+/* ----- PHONE: 600px ба түүнээс бага ----- */
+@media (max-width: 600px) {
 
   body {
     font-size: 15px;
@@ -312,35 +319,38 @@ footer a {
     scroll-padding-top: 0;
   }
 
-  /* Header: sticky биш (дэлгэцийн ихээхэн хэсгийг эзлэхээс сэргийлнэ) */
   .site-header {
     position: static;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
-    padding: 12px 12px 14px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
   }
 
-  .logo {
-    font-size: 22px;
-    text-align: center;
+  .menu-btn {
+    display: block;
   }
 
-  /* 4 холбоос нэг эгнээнд */
+  /* Цэс хаалттай, ☰ дарахад нээгдэнэ */
+  .site-header nav {
+    display: none;
+    width: 100%;
+  }
+
+  .site-header nav.open {
+    display: block;
+  }
+
   .site-header nav ul {
-    gap: 6px;
+    flex-direction: column;
+    gap: 0;
   }
 
   .site-header nav li {
-    flex: 1 1 0;
-    min-width: 0;
+    border-top: 1px solid #2c3d5e;
   }
 
   .site-header nav a {
-    padding: 8px 2px;
-    font-size: 14px;
-    text-align: center;
-    background-color: #1f5fa8;
+    padding: 12px 4px;
+    border-radius: 0;
   }
 
   main {
@@ -361,12 +371,6 @@ footer a {
     font-size: 24px;
   }
 
-  .badge {
-    font-size: 12px;
-    padding: 4px 12px;
-    margin-bottom: 12px;
-  }
-
   .status-card {
     padding: 16px;
   }
@@ -385,7 +389,6 @@ footer a {
     padding: 18px 16px;
   }
 
-  /* Лабын картууд 2 баганатай, одоогийнх нь бүтэн өргөнтэй */
   .labs {
     grid-template-columns: 1fr 1fr;
     gap: 12px;
