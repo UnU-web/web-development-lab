@@ -86,7 +86,14 @@ export async function login(email, password) {
   });
 }
 
-export const logout = () => update((db) => (db.session = null));
+export const logout = () =>
+  update((db) => {
+    db.session = null;
+    db.cart = [];
+  });
+
+// Нэвтэрсэн хэрэглэгчийн дуртай эмч нар
+export const myFavs = (db) => db.userFavs?.[db.session] ?? [];
 
 export function freeSlots(doctorId, date) {
   const db = load();

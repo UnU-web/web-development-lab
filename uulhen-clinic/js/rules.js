@@ -41,13 +41,16 @@ export function ratingOf(doctorId, reviews) {
   return { average, count: list.length };
 }
 
-// Санал болгох оноо. Цөөн үнэлгээтэй эмч хэт дээш гарахгүйн тулд
-// 5 ширхэг "4.0" үнэлгээ нэмж дунджилна. Дээр нь туршлага, үзлэгийн тоо.
-export function recommendScore(doctor, reviews) {
-  const { average, count } = ratingOf(doctor.id, reviews);
-  const fair = (average * count + 4 * 5) / (count + 5);
-  return fair * 20 + Math.min(doctor.experience, 20) * 0.4 + Math.min(doctor.visits / 100, 10) * 0.5;
+// Нийт хэдэн хэрэглэгч ♥ дарсан бэ
+export const heartCount = (doctorId, userFavs = {}) => Object.values(userFavs).filter((list) => list.includes(doctorId)).length;
+
+// Санал болгох оноо: 5★ = +2, 4★ = +1, 3★ = 0, 2★ = -1, 1★ = -2, дээр нь ♥ тус бүр +1
+export function recommendScore(doctor, reviews, userFavs = {}) {
+  const points = reviews.filter((r) => r.doctorId === doctor.id && !r.hidden).reduce((sum, r) => sum + r.stars - 3, 0);
+  return points + heartCount(doctor.id, userFavs);
 }
 
-export const recommended = (doctors, reviews, n = 3) =>
-  [...doctors].sort((a, b) => recommendScore(b, reviews) - recommendScore(a, reviews)).slice(0, n);
+export const recommended = (doctors, reviews, userFavs = {}, n = 3) =>
+  [...doctors]
+    .sort((a, b) => recommendScore(b, reviews, userFavs) - recommendScore(a, reviews, userFavs) || b.experience - a.experience)
+    .slice(0, n);

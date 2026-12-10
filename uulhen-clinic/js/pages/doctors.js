@@ -1,4 +1,4 @@
-import { load } from "../store.js";
+import { load, myFavs } from "../store.js";
 import { SPECIALTIES } from "../data.js";
 import { $, doctorCard, bindFavorites, nextFree } from "../ui.js";
 import { initTabs, filterByTab } from "../tabs.js";
@@ -14,8 +14,8 @@ const date = $("#date");
 date.value = new URLSearchParams(location.search).get("date") ?? "";
 
 const SORTS = {
-  best: (db) => (a, b) => recommendScore(b, db.reviews) - recommendScore(a, db.reviews),
-  rating: (db) => (a, b) => ratingOf(b.id, db.reviews).average - ratingOf(a.id, db.reviews).average,
+  best: (db) => (a, b) => recommendScore(b, db.reviews, db.userFavs) - recommendScore(a, db.reviews, db.userFavs) || b.experience - a.experience,
+  rating: (db) => (a, b) => ratingOf(b.id, db.reviews).average - ratingOf(a.id, db.reviews).average || ratingOf(b.id, db.reviews).count - ratingOf(a.id, db.reviews).count,
   cheap: () => (a, b) => a.price - b.price,
   experience: () => (a, b) => b.experience - a.experience,
 };
@@ -28,7 +28,7 @@ function render() {
       const s = SPECIALTIES.find((x) => x.id === d.specialty);
       return `${d.name} ${s.label} ${s.symptom}`.toLowerCase().includes(q);
     })
-    .filter((d) => !onlyFav.checked || db.favs.includes(d.id))
+    .filter((d) => !onlyFav.checked || myFavs(db).includes(d.id))
     .sort(SORTS[sort.value](db));
   list.innerHTML = found.length ? found.map((d) => doctorCard(d, db, "", date.value)).join("") : '<p class="empty">☁️ Тохирох эмч олдсонгүй.</p>';
   $("#count").textContent = `${found.length} эмч`;

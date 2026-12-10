@@ -14,7 +14,7 @@ $("#symptoms").innerHTML = SPECIALTIES.map((s) => `
 const top = $("#recommended");
 const render = () => {
   const db = load();
-  top.innerHTML = recommended(db.doctors, db.reviews).map((d, i) => doctorCard(d, db, ["🥇 №1 санал", "🥈 №2", "🥉 №3"][i])).join("");
+  top.innerHTML = recommended(db.doctors, db.reviews, db.userFavs).map((d, i) => doctorCard(d, db, ["🥇 №1 санал", "🥈 №2", "🥉 №3"][i])).join("");
 };
 bindFavorites(top, render);
 render();

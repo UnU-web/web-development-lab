@@ -1,4 +1,4 @@
-import { load, currentUser, register, login, logout, emailTaken, cancelBooking, doctorById } from "../store.js";
+import { load, currentUser, register, login, logout, emailTaken, cancelBooking, doctorById, myFavs } from "../store.js";
 import { $, esc, money, doctorCard, bindFavorites, toast, STATUS, DEPOSIT } from "../ui.js";
 import { isRefundable } from "../rules.js";
 import { greet } from "../utils.js";
@@ -62,7 +62,7 @@ function render() {
   const db = load();
   $("#guest").hidden = Boolean(user);
   $("#member").hidden = !user;
-  favs.innerHTML = db.doctors.filter((d) => db.favs.includes(d.id)).map((d) => doctorCard(d, db)).join("") || '<p class="empty">♡ Дуртай эмч хадгалаагүй байна.</p>';
+  favs.innerHTML = db.doctors.filter((d) => myFavs(db).includes(d.id)).map((d) => doctorCard(d, db)).join("") || '<p class="empty">♡ Дуртай эмч хадгалаагүй байна.</p>';
   if (!user) return;
   $("#hello").textContent = greet(user.name);
   $("#mine").innerHTML = db.bookings.filter((b) => b.userId === user.id).reverse().map((b) => `

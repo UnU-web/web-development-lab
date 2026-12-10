@@ -1,9 +1,9 @@
 // Бүх хуудсанд ашиглах дүрслэл
-import { load, update, freeSlots } from "./store.js";
+import { load, update, freeSlots, currentUser, myFavs } from "./store.js";
 import { nextDates } from "./pages/slotPicker.js";
 import { SPECIALTIES } from "./data.js";
 import { escapeHtml as esc } from "./echo.js";
-import { ratingOf } from "./rules.js";
+import { ratingOf, heartCount } from "./rules.js";
 import { toggleInSet } from "./likes.js";
 
 export { esc };
@@ -74,14 +74,14 @@ export function nextFree(doctor, date, n = 3) {
 
 export function doctorCard(d, db = load(), badge = "", date = "") {
   const { average, count } = ratingOf(d.id, db.reviews);
-  const fav = db.favs.includes(d.id);
+  const fav = myFavs(db).includes(d.id);
   return `<article class="card doctor">
     ${badge ? `<span class="sticker">${badge}</span>` : ""}
     <button type="button" class="heart" data-fav="${d.id}" aria-pressed="${fav}" aria-label="${esc(d.name)} эмчийг дуртайд хадгалах">${fav ? "♥" : "♡"}</button>
     <a class="face" href="doctor.html?id=${d.id}" tabindex="-1">${avatar(d)}</a>
     <h3><a href="doctor.html?id=${d.id}">${esc(d.name)}</a></h3>
     <p class="pill">${specialty(d.specialty).icon} ${specialty(d.specialty).label} · ${d.experience} жил</p>
-    <p>${stars(average)} <small>${average.toFixed(1)} (${count})</small></p>
+    <p>${stars(average)} <small>${average.toFixed(1)} (${count}) · ♥ ${heartCount(d.id, db.userFavs)}</small></p>
     <p><strong>${money(d.price)}</strong></p>
     <p class="next">${nextFree(d, date).map((s) => `<a class="slot" href="doctor.html?id=${d.id}&date=${s.date}&time=${s.time}">${s.date.slice(5)} <b>${s.time}</b></a>`).join("") || (date ? `<small>😴 Энэ өдөр сул цаггүй. <a href="doctor.html?id=${d.id}&date=${date}">Орлох эмч харах</a></small>` : "<small>Сул цаг алга</small>")}</p>
     <a class="btn" href="doctor.html?id=${d.id}">Бүх цагийг үзэх</a>
@@ -94,7 +94,8 @@ export function bindFavorites(container, rerender) {
     const button = event.target.closest("[data-fav]");
     if (!button) return;
     const id = Number(button.dataset.fav);
-    update((db) => (db.favs = [...toggleInSet(new Set(db.favs), id)]));
+    if (!currentUser()) return toast("♥ Дуртай эмч хадгалахын тулд эхлээд нэвтэрнэ үү.");
+    update((db) => ((db.userFavs ??= {})[db.session] = [...toggleInSet(new Set(myFavs(db)), id)]));
     rerender();
     $(`[data-fav="${id}"]`, container)?.focus();
   });
