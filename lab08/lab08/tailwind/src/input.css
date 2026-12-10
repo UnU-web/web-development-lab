@@ -1,0 +1,40 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../script.js";
+
+/* Dark mode: data-theme="dark" үед dark: class-ууд ажиллана */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-brand: #1f5fa8;
+  --color-brand-light: #6aa5ee;
+  --color-accent: #f2b632;
+  --color-navy: #14213a;
+  --color-page: #e9edf3;
+  --color-ink: #1c2433;
+  --color-night: #0f1626;
+  --color-surface: #1b2640;
+
+  --font-sans: "Golos Text", Arial, sans-serif;
+  --font-title: "Rubik", sans-serif;
+
+  /* Bootstrap-ийн lg breakpoint-той ижил (992px) */
+  --breakpoint-lg: 62rem;
+
+  --animate-loader: loader-out 0.4s ease 1.2s forwards;
+  --animate-card: card-in 0.6s ease backwards;
+
+  @keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+  @keyframes card-in { from { opacity: 0; transform: translateY(30px); } }
+}
+
+/* Картууд --i дарааллаар гарч ирнэ */
+@utility animate-card {
+  animation: var(--animate-card);
+  animation-delay: calc(1.2s + var(--i) * 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .loader { display: none; }
+}

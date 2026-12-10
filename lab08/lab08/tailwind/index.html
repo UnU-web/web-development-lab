@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="МХТС IT клубын зургийн цомог">
+  <title>Лаб 08: Tailwind — Зургийн цомог</title>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="dist/output.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-page font-sans text-ink dark:bg-night dark:text-gray-100">
+
+  <div class="loader animate-loader fixed inset-0 z-10 flex flex-col items-center justify-center bg-navy text-white" role="status">
+    <span class="size-12 animate-spin rounded-full border-6 border-slate-600 border-t-accent"></span>
+    <p class="mt-3">Ачаалж байна...</p>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="bg-navy text-white" aria-label="Үндсэн цэс">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
+      <a class="mr-auto flex items-center gap-2 text-xl font-bold" href="#">
+        <svg class="size-10" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="10" fill="#1f5fa8"/>
+          <path d="M13 31 L24 13 L35 31 Z" fill="#f2b632"/>
+          <circle cx="24" cy="31" r="5" fill="#14213a"/>
+        </svg>
+        МХТС IT клуб
+      </a>
+      <button class="rounded-md border border-white/30 px-3 py-1 text-2xl lg:hidden" id="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Цэс нээх">☰</button>
+      <div class="hidden w-full flex-col items-start gap-2 lg:flex lg:w-auto lg:flex-row lg:items-center" id="menu">
+        <a class="rounded-full px-3 py-1.5 hover:bg-brand" href="#gallery">Цомог</a>
+        <a class="rounded-full px-3 py-1.5 hover:bg-brand" href="#video">Видео</a>
+        <a class="rounded-full px-3 py-1.5 hover:bg-brand" href="#gazar">Газрын зураг</a>
+        <a class="rounded-full px-3 py-1.5 hover:bg-brand" href="#join">Элсэх</a>
+        <button class="cursor-pointer rounded-full border-2 border-accent px-4 py-1.5 font-semibold hover:bg-accent hover:text-navy aria-pressed:bg-accent aria-pressed:text-navy" id="theme-btn" type="button" aria-pressed="false">Харанхуй горим</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="mx-auto max-w-6xl space-y-10 px-4 py-8">
+
+    <!-- ===== GALLERY: 3 баганатай card grid ===== -->
+    <section id="gallery">
+      <h1 class="mb-2 font-title text-2xl font-semibold text-brand dark:text-brand-light">Клубын зургийн цомог</h1>
+      <p class="mb-5 text-gray-600 dark:text-gray-400">Картан дээр mouse аваачихад эргэнэ. Утас болон keyboard дээр "Мэдээлэл харах" товчийг ашиглана.</p>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <article class="card group animate-card rounded-xl bg-white p-3 shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-within:-translate-y-1.5 dark:bg-surface" style="--i: 0">
+          <div class="h-60 perspective-[900px]">
+            <div class="relative h-full transform-3d transition-transform duration-700 group-hover:rotate-y-180 group-[.is-flipped]:rotate-y-180">
+              <figure class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+                <img src="../img/photo1.jpg" alt="Клубын нээлтийн уулзалтад цугласан оюутнууд" width="900" height="506" class="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-focus-within:scale-110">
+                <figcaption class="absolute bottom-0 left-0 w-full bg-navy/80 px-3.5 py-2.5 font-semibold text-white">Нээлтийн уулзалт</figcaption>
+              </figure>
+              <div class="absolute inset-0 rounded-xl bg-brand p-5 text-white backface-hidden rotate-y-180">
+                <h3 class="mb-3 font-title text-xl font-semibold">Нээлтийн уулзалт</h3>
+                <dl><dt class="font-semibold text-accent">Огноо</dt><dd class="mb-2">2026-09-08</dd><dt class="font-semibold text-accent">Газар</dt><dd>ШУТИС-МХТС</dd></dl>
+              </div>
+            </div>
+          </div>
+          <button class="flip-btn mt-2 w-full cursor-pointer rounded-lg border-2 border-brand p-2 font-semibold text-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white dark:border-brand-light dark:text-brand-light" type="button" aria-pressed="false">Мэдээлэл харах</button>
+        </article>
+        <article class="card group animate-card rounded-xl bg-white p-3 shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-within:-translate-y-1.5 dark:bg-surface" style="--i: 1">
+          <div class="h-60 perspective-[900px]">
+            <div class="relative h-full transform-3d transition-transform duration-700 group-hover:rotate-y-180 group-[.is-flipped]:rotate-y-180">
+              <figure class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+                <img src="../img/photo2.jpg" alt="Веб хөгжүүлэлтийн багийн хичээл" width="900" height="600" class="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-focus-within:scale-110">
+                <figcaption class="absolute bottom-0 left-0 w-full bg-navy/80 px-3.5 py-2.5 font-semibold text-white">Веб хөгжүүлэлт</figcaption>
+              </figure>
+              <div class="absolute inset-0 rounded-xl bg-brand p-5 text-white backface-hidden rotate-y-180">
+                <h3 class="mb-3 font-title text-xl font-semibold">Веб хөгжүүлэлт</h3>
+                <dl><dt class="font-semibold text-accent">Огноо</dt><dd class="mb-2">2026-09-15</dd><dt class="font-semibold text-accent">Газар</dt><dd>Лабораторийн өрөө</dd></dl>
+              </div>
+            </div>
+          </div>
+          <button class="flip-btn mt-2 w-full cursor-pointer rounded-lg border-2 border-brand p-2 font-semibold text-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white dark:border-brand-light dark:text-brand-light" type="button" aria-pressed="false">Мэдээлэл харах</button>
+        </article>
+        <article class="card group animate-card rounded-xl bg-white p-3 shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-within:-translate-y-1.5 dark:bg-surface" style="--i: 2">
+          <div class="h-60 perspective-[900px]">
+            <div class="relative h-full transform-3d transition-transform duration-700 group-hover:rotate-y-180 group-[.is-flipped]:rotate-y-180">
+              <figure class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+                <img src="../img/photo3.jpg" alt="Хакатонд төсөл бүтээж буй баг" width="900" height="600" class="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-focus-within:scale-110">
+                <figcaption class="absolute bottom-0 left-0 w-full bg-navy/80 px-3.5 py-2.5 font-semibold text-white">Хакатон</figcaption>
+              </figure>
+              <div class="absolute inset-0 rounded-xl bg-brand p-5 text-white backface-hidden rotate-y-180">
+                <h3 class="mb-3 font-title text-xl font-semibold">Хакатон</h3>
+                <dl><dt class="font-semibold text-accent">Огноо</dt><dd class="mb-2">2026-09-27</dd><dt class="font-semibold text-accent">Газар</dt><dd>ШУТИС-МХТС, Лекцийн том танхим</dd></dl>
+              </div>
+            </div>
+          </div>
+          <button class="flip-btn mt-2 w-full cursor-pointer rounded-lg border-2 border-brand p-2 font-semibold text-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white dark:border-brand-light dark:text-brand-light" type="button" aria-pressed="false">Мэдээлэл харах</button>
+        </article>
+        <article class="card group animate-card rounded-xl bg-white p-3 shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-within:-translate-y-1.5 dark:bg-surface" style="--i: 3">
+          <div class="h-60 perspective-[900px]">
+            <div class="relative h-full transform-3d transition-transform duration-700 group-hover:rotate-y-180 group-[.is-flipped]:rotate-y-180">
+              <figure class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+                <img src="../img/photo4.jpg" alt="CTF тэмцээнд бэлтгэж буй гишүүд" width="900" height="600" class="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-focus-within:scale-110">
+                <figcaption class="absolute bottom-0 left-0 w-full bg-navy/80 px-3.5 py-2.5 font-semibold text-white">CTF бэлтгэл</figcaption>
+              </figure>
+              <div class="absolute inset-0 rounded-xl bg-brand p-5 text-white backface-hidden rotate-y-180">
+                <h3 class="mb-3 font-title text-xl font-semibold">CTF бэлтгэл</h3>
+                <dl><dt class="font-semibold text-accent">Огноо</dt><dd class="mb-2">2026-10-03</dd><dt class="font-semibold text-accent">Газар</dt><dd>Сүлжээний лаборатори</dd></dl>
+              </div>
+            </div>
+          </div>
+          <button class="flip-btn mt-2 w-full cursor-pointer rounded-lg border-2 border-brand p-2 font-semibold text-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white dark:border-brand-light dark:text-brand-light" type="button" aria-pressed="false">Мэдээлэл харах</button>
+        </article>
+        <article class="card group animate-card rounded-xl bg-white p-3 shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-within:-translate-y-1.5 dark:bg-surface" style="--i: 4">
+          <div class="h-60 perspective-[900px]">
+            <div class="relative h-full transform-3d transition-transform duration-700 group-hover:rotate-y-180 group-[.is-flipped]:rotate-y-180">
+              <figure class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+                <img src="../img/photo5.jpg" alt="Дизайн ба медиа багийн постер бэлтгэл" width="900" height="600" class="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-focus-within:scale-110">
+                <figcaption class="absolute bottom-0 left-0 w-full bg-navy/80 px-3.5 py-2.5 font-semibold text-white">Дизайн ба медиа</figcaption>
+              </figure>
+              <div class="absolute inset-0 rounded-xl bg-brand p-5 text-white backface-hidden rotate-y-180">
+                <h3 class="mb-3 font-title text-xl font-semibold">Дизайн ба медиа</h3>
+                <dl><dt class="font-semibold text-accent">Огноо</dt><dd class="mb-2">2026-10-10</dd><dt class="font-semibold text-accent">Газар</dt><dd>Медианы лаборатори</dd></dl>
+              </div>
+            </div>
+          </div>
+          <button class="flip-btn mt-2 w-full cursor-pointer rounded-lg border-2 border-brand p-2 font-semibold text-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white dark:border-brand-light dark:text-brand-light" type="button" aria-pressed="false">Мэдээлэл харах</button>
+        </article>
+        <article class="card group animate-card rounded-xl bg-white p-3 shadow-md transition duration-300 hover:-translate-y-1.5 hover:shadow-xl focus-within:-translate-y-1.5 dark:bg-surface" style="--i: 5">
+          <div class="h-60 perspective-[900px]">
+            <div class="relative h-full transform-3d transition-transform duration-700 group-hover:rotate-y-180 group-[.is-flipped]:rotate-y-180">
+              <figure class="absolute inset-0 overflow-hidden rounded-xl backface-hidden">
+                <img src="../img/photo6.jpg" alt="Долоо хоногийн семинарт илтгэл тавьж буй гишүүн" width="900" height="506" class="h-full w-full object-cover transition duration-500 group-hover:scale-110 group-focus-within:scale-110">
+                <figcaption class="absolute bottom-0 left-0 w-full bg-navy/80 px-3.5 py-2.5 font-semibold text-white">Семинар</figcaption>
+              </figure>
+              <div class="absolute inset-0 rounded-xl bg-brand p-5 text-white backface-hidden rotate-y-180">
+                <h3 class="mb-3 font-title text-xl font-semibold">Долоо хоногийн семинар</h3>
+                <dl><dt class="font-semibold text-accent">Огноо</dt><dd class="mb-2">2026-10-17</dd><dt class="font-semibold text-accent">Газар</dt><dd>ШУТИС-МХТС, 2-р давхарт</dd></dl>
+              </div>
+            </div>
+          </div>
+          <button class="flip-btn mt-2 w-full cursor-pointer rounded-lg border-2 border-brand p-2 font-semibold text-brand hover:bg-brand hover:text-white aria-pressed:bg-brand aria-pressed:text-white dark:border-brand-light dark:text-brand-light" type="button" aria-pressed="false">Мэдээлэл харах</button>
+        </article>
+      </div>
+    </section>
+
+    <section id="video" class="rounded-xl bg-white p-6 shadow-md dark:bg-surface">
+      <h2 class="mb-2 font-title text-2xl font-semibold text-brand dark:text-brand-light">Клубын богино видео</h2>
+      <video class="h-auto w-full max-w-3xl rounded-xl bg-black" controls preload="metadata" poster="../img/photo1.jpg" width="640" height="480">
+        <source src="../video/clip.webm" type="video/webm">
+        <source src="../video/clip.mp4" type="video/mp4">
+        <track kind="captions" src="../video/clip.mn.vtt" srclang="mn" label="Монгол" default>
+      </video>
+    </section>
+
+    <section id="gazar" class="rounded-xl bg-white p-6 shadow-md dark:bg-surface">
+      <h2 class="mb-2 font-title text-2xl font-semibold text-brand dark:text-brand-light">Уулзалтын байршил</h2>
+      <iframe class="h-90 w-full max-w-3xl rounded-xl border-0" title="Клубын уулзалтын байршил: ШУТИС-МХТС" src="https://www.openstreetmap.org/export/embed?bbox=106.95299863815308%2C47.916169464838134%2C106.98042154312135%2C47.925415815004115&amp;layer=mapnik&amp;marker=47.92079928549916%2C106.9667100906372" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>
+    </section>
+
+    <!-- ===== FORM VALIDATION ===== -->
+    <section id="join" class="rounded-xl bg-white p-6 shadow-md dark:bg-surface">
+      <h2 class="mb-2 font-title text-2xl font-semibold text-brand dark:text-brand-light">Клубт элсэх</h2>
+      <form id="join-form" class="group grid gap-4 md:grid-cols-2" novalidate>
+        <div>
+          <label for="name" class="mb-1 block">Нэр</label>
+          <input type="text" class="peer w-full rounded-md border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-night group-data-validated:invalid:border-red-600 group-data-validated:valid:border-green-600" id="name" required minlength="2">
+          <p class="mt-1 hidden text-sm text-red-600 group-data-validated:peer-invalid:block dark:text-red-400">Нэрээ оруулна уу (2-оос дээш үсэг).</p>
+        </div>
+        <div>
+          <label for="email" class="mb-1 block">Имэйл</label>
+          <input type="email" class="peer w-full rounded-md border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-night group-data-validated:invalid:border-red-600 group-data-validated:valid:border-green-600" id="email" required>
+          <p class="mt-1 hidden text-sm text-red-600 group-data-validated:peer-invalid:block dark:text-red-400">Зөв имэйл хаяг оруулна уу.</p>
+        </div>
+        <div class="md:col-span-2">
+          <label for="team" class="mb-1 block">Баг</label>
+          <select class="peer w-full rounded-md border border-gray-300 bg-white px-3 py-2 dark:border-gray-600 dark:bg-night group-data-validated:invalid:border-red-600 group-data-validated:valid:border-green-600" id="team" required>
+            <option value="">Сонгоно уу</option>
+            <option>Веб хөгжүүлэлт</option>
+            <option>CTF</option>
+            <option>Дизайн ба медиа</option>
+          </select>
+          <p class="mt-1 hidden text-sm text-red-600 group-data-validated:peer-invalid:block dark:text-red-400">Багаа сонгоно уу.</p>
+        </div>
+        <div class="md:col-span-2">
+          <input class="peer mr-2 accent-brand" type="checkbox" id="agree" required>
+          <label for="agree">Клубын дүрмийг зөвшөөрч байна</label>
+          <p class="mt-1 hidden text-sm text-red-600 group-data-validated:peer-invalid:block dark:text-red-400">Зөвшөөрөх шаардлагатай.</p>
+        </div>
+        <div class="md:col-span-2">
+          <button class="cursor-pointer rounded-md bg-brand px-4 py-2 font-semibold text-white hover:bg-navy" type="submit">Илгээх</button>
+        </div>
+        <p class="hidden rounded-md bg-green-100 p-3 text-green-900 md:col-span-2" id="success" role="status">Амжилттай! Таны хүсэлтийг шалгалаа.</p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="bg-navy py-4 text-sm text-slate-300">
+    <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-2 px-4">
+      <span>Бэлтгэсэн: Б. Өнөмөнх (B251870080), ШУТИС-МХТС</span>
+      <span>Веб зохиомж — лаборатори 08, &copy; 2026</span>
+      <a class="text-accent underline" href="#">Эхэнд очих ↑</a>
+    </div>
+  </footer>
+
+</body>
+</html>

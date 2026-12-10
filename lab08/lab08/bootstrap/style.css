@@ -1,0 +1,75 @@
+/* Brand өнгө: CSS variable */
+:root {
+  --brand: #1f5fa8;
+  --brand-dark: #14213a;
+  --brand-text: #1f5fa8;
+}
+[data-bs-theme="dark"] { --brand-text: #6aa5ee; }
+
+body { font-family: "Golos Text", Arial, sans-serif; }
+h1, h2, h3 { font-family: "Rubik", sans-serif; }
+
+/* .btn-brand: Bootstrap-ийн товчны CSS variable-уудыг солино */
+.btn-brand {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: var(--brand);
+  --bs-btn-border-color: var(--brand);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand-dark);
+  --bs-btn-hover-border-color: var(--brand-dark);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand-dark);
+}
+.btn-outline-brand {
+  --bs-btn-color: var(--brand-text);
+  --bs-btn-border-color: var(--brand-text);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: var(--brand);
+  --bs-btn-hover-border-color: var(--brand);
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: var(--brand);
+}
+
+.flip-btn[aria-pressed="true"] { background-color: var(--brand); border-color: var(--brand); color: #fff; }
+
+.bg-navy { background-color: var(--brand-dark); }
+.section-title { color: var(--brand-text); }
+.logo { width: 40px; height: 40px; }
+
+/* ===== 3D flip card (Bootstrap-д бэлэн class байхгүй) ===== */
+.gallery-card {
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: card-in 0.6s ease backwards;
+  animation-delay: calc(1.2s + var(--i) * 120ms);
+}
+.gallery-card:hover, .gallery-card:focus-within { transform: translateY(-6px); }
+.flip { height: 240px; perspective: 900px; }
+.flip-inner { position: relative; height: 100%; transform-style: preserve-3d; transition: transform 0.7s; }
+.is-flipped .flip-inner { transform: rotateY(180deg); }
+@media (hover: hover) {
+  .gallery-card:hover .flip-inner { transform: rotateY(180deg); }
+}
+.face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.front img { transition: transform 0.5s; }
+.gallery-card:hover .front img, .gallery-card:focus-within .front img { transform: scale(1.1); }
+.front figcaption { background-color: rgba(20, 33, 58, 0.8); }
+.back { transform: rotateY(180deg); background-color: var(--brand); }
+.back dt { color: #f2b632; }
+
+.media { display: block; width: 100%; max-width: 720px; height: auto; border-radius: 12px; }
+.map { height: 360px; border: 0; }
+
+/* ===== Loader ===== */
+.loader {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  background-color: var(--brand-dark); color: #fff;
+  animation: loader-out 0.4s ease 1.2s forwards;
+}
+@keyframes loader-out { to { opacity: 0; visibility: hidden; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(30px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .loader { display: none; }
+}
