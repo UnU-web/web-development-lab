@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Үүлхэн клиник — эмчийн цаг захиалга (сургалтын төсөл)">
+  <title>Эмнэлгийн орчин — Үүлхэн клиник</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>☁️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <main id="main">
+
+    <h1>📷 Эмнэлгийн орчин</h1>
+    <div class="tabs" id="places" aria-label="Давхар"></div>
+    <div class="toolbar card">
+      <label>Хайх<input type="search" id="q" placeholder="нэр эсвэл шошго"></label>
+      <label>Эрэмбэ<select id="order"><option value="date">Шинэ нь эхэндээ</option><option value="likes">Like их нь</option></select></label>
+      <span id="likes-total"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <dialog id="lightbox" aria-label="Зураг томоор">
+      <figure><img alt=""><figcaption></figcaption></figure>
+      <button type="button" class="mini" data-prev aria-label="Өмнөх">←</button>
+      <button type="button" class="mini" data-next aria-label="Дараах">→</button>
+      <button type="button" class="mini" data-close>Хаах (Esc)</button>
+    </dialog>
+    <details class="card"><summary>Зураг нэмэх</summary>
+      <form id="add-photo" novalidate>
+        <label>Нэр<input name="title" type="text" ><span class="error" data-error="title" aria-live="polite"></span></label>
+        <label>Давхар<select name="place"><option>1 давхар</option><option>2 давхар</option><option>3 давхар</option></select><span class="error" data-error="place"></span></label>
+        <label>Огноо<input name="date" type="date" ><span class="error" data-error="date" aria-live="polite"></span></label>
+        <button class="btn">Нэмэх</button>
+      </form>
+    </details>
+  </main>
+</body>
+</html>

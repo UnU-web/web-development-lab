@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Үүлхэн клиник — эмчийн цаг захиалга (сургалтын төсөл)">
+  <title>Нүүр — Үүлхэн клиник</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>☁️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body>
+  <main id="main">
+
+    <section class="hero">
+      <div>
+        <p class="sticker inline">✨ Дараалалгүй, онлайнаар</p>
+        <h1>Өвдсөн үү?<br>Үүлэн дээр суусан юм шиг тайван цаг ав ☁️</h1>
+        <p>Эмчээ сонгоод, сул цагаас нь өөрөө захиалаарай. Эсвэл <a href="tel:77001122">7700-1122</a> руу залгавал бид бүртгэж өгнө.</p>
+        <form class="finder" action="doctors.html">
+          <label>Юу зовиурлаж байна?<select name="tab" id="finder-tab"><option value="all">Бүх чиглэл</option></select></label>
+          <label>Хэзээ?<input type="date" name="date" id="finder-date"></label>
+          <button class="btn">🔎 Эмч хайх</button>
+        </form>
+      </div>
+      <div class="float"><svg class="mascot" viewBox="0 0 220 160" aria-hidden="true">
+  <path d="M55 135c-30 0-45-20-45-38 0-20 16-34 34-34 4-28 28-48 58-48 26 0 47 14 55 37 30-4 53 17 53 43 0 24-20 40-46 40z" fill="#fff" stroke="#3d2c4e" stroke-width="5" stroke-linejoin="round"/>
+  <g class="eyes" fill="#3d2c4e"><circle cx="83" cy="88" r="7"/><circle cx="137" cy="88" r="7"/></g>
+  <ellipse cx="66" cy="104" rx="11" ry="7" fill="#ff8fb1" opacity=".7"/><ellipse cx="154" cy="104" rx="11" ry="7" fill="#ff8fb1" opacity=".7"/>
+  <path d="M97 100q13 15 26 0" fill="none" stroke="#3d2c4e" stroke-width="5" stroke-linecap="round"/>
+  <rect x="92" y="30" width="36" height="28" rx="8" fill="#ff8fb1" stroke="#3d2c4e" stroke-width="4"/>
+  <path d="M110 36v16M102 44h16" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+</svg></div>
+    </section>
+
+    <section>
+      <h2>Юу зовиурлаж байна?</h2>
+      <div class="grid small" id="symptoms"></div>
+    </section>
+
+    <section>
+      <h2>Санал болгох эмч нар</h2>
+      <p class="hint">Оноо = үйлчлүүлэгчдийн үнэлгээ (хамгийн их жинтэй) + туршлага + үзлэгийн тоо.</p>
+      <div class="grid" id="recommended"></div>
+    </section>
+
+    <section class="card about">
+      <h2>Манай эмнэлгийн тухай</h2>
+      <p>Үүлхэн клиник бол гэр бүлийн эмнэлэг. 7 чиглэлийн эмч, лаборатори, оношилгоо нэг дор. Бидний зорилго: эмнэлэгт очихоос айдаггүй болгох.</p>
+      <ul class="facts"><li><b>7</b> чиглэл</li><li><b>10%</b> урьдчилгаа</li><li><b>24 ц</b> өмнө үнэгүй цуцлах</li></ul>
+      <p><a class="btn" href="gallery.html">Эмнэлгийн орчинг үзэх</a></p>
+    </section>
+
+    <section>
+      <h2>Үнийн мэдээлэл</h2>
+      <div class="card table-wrap"><table><tbody id="prices"></tbody></table></div>
+    </section>
+
+    <section>
+      <h2>Түгээмэл асуулт</h2>
+      <details class="card"><summary>Яаж цаг захиалах вэ?</summary><p>Эмч сонгох → өдөр, цаг сонгох → сагсанд хийх → нэвтэрч, утсаа үлдээгээд урьдчилгаа төлөх.</p></details>
+      <details class="card"><summary>Цуцалбал урьдчилгаа буцах уу?</summary><p>Үзлэгээс 24 цагийн өмнө цуцалбал бүтэн буцна. <b>24 цагаас бага үлдсэн үед цуцлах эсвэл ирэхгүй бол буцахгүй.</b></p></details>
+      <details class="card"><summary>Интернэт ашиглаж чадахгүй бол?</summary><p>7700-1122 руу залгахад админ таны өмнөөс захиална. Урьдчилгаа авахгүй.</p></details>
+    </section>
+
+    <section class="card">
+      <h2>💌 Санал хүсэлт</h2>
+      <form id="feedback" novalidate>
+        <label>Нэр<input name="name" type="text" ><span class="error" data-error="name" aria-live="polite"></span></label>
+        <label>Имэйл<input name="email" type="email" ><span class="error" data-error="email" aria-live="polite"></span></label>
+        <label>Мессеж<textarea name="message" rows="4"></textarea><span class="error" data-error="message" aria-live="polite"></span></label>
+        <button class="btn">Илгээх</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

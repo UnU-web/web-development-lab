@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Үүлхэн клиник — эмчийн цаг захиалга (сургалтын төсөл)">
+  <title>Захиалга шалгах — Үүлхэн клиник</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>☁️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/check.js"></script>
+</head>
+<body>
+  <main id="main">
+
+    <h1>🔍 Захиалга шалгах</h1>
+    <form id="check-form" class="card">
+      <label>Захиалгын кодууд (зай эсвэл таслалаар)<textarea name="codes" rows="3">UH-1001 UH-1002 UH-5555 abc UH-0000</textarea></label>
+      <p><small>Туршилт: UH-0000 = серверийн алдаа, UH-9999 = хугацаа хэтрэх.</small></p>
+      <label>Зэрэг шалгах тоо<select name="limit"><option value="1">1 (дараалан)</option><option value="3" selected>3</option><option value="100">Бүгдийг зэрэг</option></select></label>
+      <button class="btn" data-run>Шалгах</button>
+      <button type="button" class="btn ghost" id="compare" data-run>5 кодоор хугацаа харьцуулах</button>
+      <button type="button" class="btn ghost" id="cancel" disabled>Цуцлах</button>
+    </form>
+    <p id="timing" role="status"></p>
+    <ul class="list" id="results" aria-live="polite"></ul>
+  </main>
+</body>
+</html>

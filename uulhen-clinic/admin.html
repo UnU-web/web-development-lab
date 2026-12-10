@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Үүлхэн клиник — эмчийн цаг захиалга (сургалтын төсөл)">
+  <title>Админ — Үүлхэн клиник</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>☁️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/admin.js"></script>
+</head>
+<body>
+  <main id="main">
+
+    <h1>🗝️ Админ</h1>
+    <form id="admin-login" class="card narrow">
+      <p><small>Туршилт: admin@uulhen.mn / admin1234</small></p>
+      <label>Имэйл<input name="email" type="email" required></label>
+      <label>Нууц үг<input name="password" type="password" required></label>
+      <button class="btn">Нэвтрэх</button>
+    </form>
+    <div id="panel" hidden>
+      <button type="button" class="mini" id="admin-logout">Гарах</button>
+      <div class="grid small" id="stats"></div>
+      <div class="tabs" id="admin-tabs" aria-label="Админ цэс"></div>
+      <section data-panel="bookings" data-label="📋 Захиалга">
+        <div class="card table-wrap"><table><thead><tr><th>Цаг</th><th>Үйлчлүүлэгч</th><th>Эмч</th><th>Код</th><th>Төлөв</th><th>Үйлдэл</th></tr></thead><tbody id="bookings"></tbody></table></div>
+      </section>
+      <section data-panel="phone" data-label="☎️ Утсаар захиалах">
+        <form id="phone-form" class="card" novalidate>
+          <label>Үйлчлүүлэгчийн нэр<input name="name" type="text" ><span class="error" data-error="name" aria-live="polite"></span></label>
+          <label>Утас<input name="phone" type="tel" ><span class="error" data-error="phone" aria-live="polite"></span></label>
+          <label>Эмч<select name="doctor"></select></label>
+          <div id="phone-slots"></div>
+          <button class="btn">Захиалга бүртгэх</button>
+          <p id="phone-result" role="status"></p>
+        </form>
+      </section>
+      <section data-panel="schedule" data-label="🕒 Эмчийн цаг">
+        <form id="schedule-form" class="toolbar card"><label>Эмч<select name="doctor"></select></label><label>Өдөр<input type="date" name="date"></label></form>
+        <p class="hint">Сул цаг дээр дарж хаана (эмч амрах, хурал). Дахин дарвал нээнэ.</p>
+        <div class="chips" id="schedule"></div>
+      </section>
+      <section data-panel="doctors" data-label="🩺 Эмч нар">
+        <div class="card table-wrap"><table><thead><tr><th>Эмч</th><th>Чиглэл</th><th>Туршлага</th><th>Үнэлгээ</th><th>Үзлэгийн үнэ ₮</th></tr></thead><tbody id="doctor-rows"></tbody></table></div>
+        <form id="doctor-form" class="card" novalidate>
+          <h2>Эмч нэмэх</h2>
+          <label>Нэр<input name="name" type="text" ><span class="error" data-error="name" aria-live="polite"></span></label>
+          <label>Чиглэл<select name="specialty"></select></label>
+          <label>Туршлага (жил)<input type="number" name="experience" value="3" min="0"></label>
+          <label>Үнэ ₮<input type="number" name="price" value="40000" min="0" step="1000"></label>
+          <button class="btn">Нэмэх</button>
+        </form>
+      </section>
+      <section data-panel="reviews" data-label="⭐ Сэтгэгдэл, санал">
+        <h2>Үнэлгээ, сэтгэгдэл</h2><ul class="list" id="all-reviews"></ul>
+        <h2>Санал хүсэлт</h2><ul class="list" id="all-feedback"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Үүлхэн клиник — эмчийн цаг захиалга (сургалтын төсөл)">
+  <title>Сагс — Үүлхэн клиник</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>☁️</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/pages/booking.js"></script>
+</head>
+<body>
+  <main id="main">
+
+    <h1>🧺 Миний цагийн сагс</h1>
+    <div class="card done" id="done" tabindex="-1" hidden><h2>🎉 Захиалга баталгаажлаа!</h2><p>Таны код: <b id="codes"></b></p><p><a href="account.html">Миний захиалгууд</a></p></div>
+    <ul class="list" id="cart"></ul>
+    <p>Төлөх урьдчилгаа: <strong id="total"></strong></p>
+    <p class="card" id="need-login">Захиалгаа баталгаажуулахын тулд <a href="account.html">нэвтрэх / бүртгүүлэх</a>. Сагс тань хадгалагдана.</p>
+    <form id="checkout" class="card" novalidate>
+      <div data-warning></div>
+      <label>Холбоо барих утас<input name="phone" type="tel" ><span class="error" data-error="phone" aria-live="polite"></span></label>
+      <label>Зовиур / тэмдэглэл (заавал биш)<textarea name="note" rows="2" maxlength="300"></textarea></label>
+      <label class="inline"><input type="checkbox" name="agree"> Дээрх анхааруулгыг уншиж, зөвшөөрч байна</label>
+      <button class="btn">Урьдчилгаа төлж захиалах</button>
+    </form>
+    <dialog id="pay">
+      <h2>Туршилтын төлбөр</h2>
+      <p>Дүн: <b id="pay-amount"></b></p>
+      <div data-warning></div>
+      <label class="inline"><input type="checkbox" id="understood"> Ойлголоо: ирэхгүй эсвэл 24 цаг дотор цуцалбал мөнгө БУЦАХГҮЙ</label>
+      <p><small>Энэ бол сургалтын төсөл. Мөнгө шилжихгүй, картын мэдээлэл авахгүй.</small></p>
+      <button type="button" class="btn" id="pay-ok">Төлсөн гэж үзэх</button> <button type="button" class="btn ghost" id="pay-cancel">Болих</button>
+    </dialog>
+  </main>
+</body>
+</html>
