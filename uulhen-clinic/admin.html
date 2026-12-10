@@ -41,6 +41,7 @@
         <form id="schedule-form" class="toolbar card"><label>Эмч<select name="doctor"></select></label><label>Өдөр<input type="date" name="date"></label></form>
         <p class="hint">Сул цаг дээр дарж хаана (эмч амрах, хурал). Дахин дарвал нээнэ.</p>
         <div class="chips" id="schedule"></div>
+        <button type="button" class="btn ghost" id="day-off">😴 Бүтэн өдрийн чөлөө өгөх / болиулах</button>
       </section>
       <section data-panel="doctors" data-label="🩺 Эмч нар">
         <div class="card table-wrap"><table><thead><tr><th>Эмч</th><th>Чиглэл</th><th>Туршлага</th><th>Үнэлгээ</th><th>Үзлэгийн үнэ ₮</th></tr></thead><tbody id="doctor-rows"></tbody></table></div>
@@ -48,6 +49,7 @@
           <h2>Эмч нэмэх</h2>
           <label>Нэр<input name="name" type="text" ><span class="error" data-error="name" aria-live="polite"></span></label>
           <label>Чиглэл<select name="specialty"></select></label>
+          <label>Эмчийн зураг<input type="file" name="photo" accept="image/*"></label>
           <label>Туршлага (жил)<input type="number" name="experience" value="3" min="0"></label>
           <label>Үнэ ₮<input type="number" name="price" value="40000" min="0" step="1000"></label>
           <button class="btn">Нэмэх</button>

@@ -14,14 +14,14 @@ const pexels = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id
 
 // days: 0=Ням, 1=Даваа ... 6=Бямба
 export const DOCTORS = [
-  { id: 1, photo: pexels(4227059), name: "Э. Номин", specialty: "internal", experience: 12, price: 50000, visits: 940, days: [1, 2, 3, 4, 5], bio: "Тайван тайлбарладаг, урьдчилан сэргийлэхэд анхаардаг.", look: ["#ffd9c0", "#4a3028", 1, "#d9ccff", true] },
-  { id: 2, photo: pexels(29995617), name: "Б. Тэмүүлэн", specialty: "pediatric", experience: 8, price: 45000, visits: 1210, days: [1, 3, 5, 6], bio: "Хүүхдүүдийг айлгахгүй үздэг, наалт бэлэглэдэг.", look: ["#f6c9a4", "#2b2230", 0, "#b8ead9", false] },
-  { id: 3, photo: pexels(38618420), name: "С. Анужин", specialty: "dental", experience: 6, price: 40000, visits: 620, days: [2, 3, 4, 6], bio: "Өвдөлтгүй эмчилгээг эрхэмлэдэг.", look: ["#ffe0c7", "#6b3f2a", 2, "#ffd3b6", false] },
-  { id: 4, photo: pexels(12660379), name: "Г. Мөнх-Эрдэнэ", specialty: "heart", experience: 18, price: 70000, visits: 780, days: [1, 2, 4], bio: "Зүрхний оношилгоо, даралтын хяналт.", look: ["#efc19d", "#55515c", 0, "#bfe3ff", true] },
-  { id: 5, photo: pexels(32254665), name: "О. Сарнай", specialty: "skin", experience: 9, price: 55000, visits: 860, days: [1, 2, 3, 5, 6], bio: "Арьсны арчилгааг энгийн үгээр зөвлөдөг.", look: ["#ffdcc4", "#8a4b32", 3, "#ffc4d8", false] },
-  { id: 6, photo: pexels(5998474), name: "Д. Хулан", specialty: "women", experience: 15, price: 60000, visits: 990, days: [1, 3, 4, 5], bio: "Нууцлалыг чандлан сахиж, анхааралтай сонсдог.", look: ["#f9d0ae", "#201a24", 2, "#ffe89a", true] },
-  { id: 7, photo: pexels(19438563), name: "Ж. Билгүүн", specialty: "eye", experience: 5, price: 38000, visits: 410, days: [2, 4, 5, 6], bio: "Хараа шалгалт, нүдний шилний зөвлөгөө.", look: ["#ffd6b8", "#3a2a20", 3, "#c9f0c0", true] },
-  { id: 8, photo: pexels(35914331), name: "Т. Ариунаа", specialty: "pediatric", experience: 14, price: 50000, visits: 1350, days: [1, 2, 4, 5], bio: "Эцэг эхэд ойлгомжтой зөвлөгөө өгдөг.", look: ["#f3c6a2", "#5a2f3a", 1, "#ffd3b6", false] },
+  { id: 1, photo: pexels(4227059), name: "Э. Номин", specialty: "internal", experience: 12, price: 20000, visits: 940, days: [0, 1, 2, 3, 4, 5, 6], bio: "Тайван тайлбарладаг, урьдчилан сэргийлэхэд анхаардаг.", look: ["#ffd9c0", "#4a3028", 1, "#d9ccff", true] },
+  { id: 2, photo: pexels(29995617), name: "Б. Тэмүүлэн", specialty: "pediatric", experience: 8, price: 20000, visits: 1210, days: [0, 1, 2, 3, 4, 5, 6], bio: "Хүүхдүүдийг айлгахгүй үздэг, наалт бэлэглэдэг.", look: ["#f6c9a4", "#2b2230", 0, "#b8ead9", false] },
+  { id: 3, photo: pexels(38618420), name: "С. Анужин", specialty: "dental", experience: 6, price: 20000, visits: 620, days: [0, 1, 2, 3, 4, 5, 6], bio: "Өвдөлтгүй эмчилгээг эрхэмлэдэг.", look: ["#ffe0c7", "#6b3f2a", 2, "#ffd3b6", false] },
+  { id: 4, photo: pexels(12660379), name: "Г. Мөнх-Эрдэнэ", specialty: "heart", experience: 18, price: 35000, visits: 780, days: [0, 1, 2, 3, 4, 5, 6], bio: "Зүрхний оношилгоо, даралтын хяналт.", look: ["#efc19d", "#55515c", 0, "#bfe3ff", true] },
+  { id: 5, photo: pexels(32254665), name: "О. Сарнай", specialty: "skin", experience: 9, price: 25000, visits: 860, days: [0, 1, 2, 3, 4, 5, 6], bio: "Арьсны арчилгааг энгийн үгээр зөвлөдөг.", look: ["#ffdcc4", "#8a4b32", 3, "#ffc4d8", false] },
+  { id: 6, photo: pexels(5998474), name: "Д. Хулан", specialty: "women", experience: 15, price: 20000, visits: 990, days: [0, 1, 2, 3, 4, 5, 6], bio: "Нууцлалыг чандлан сахиж, анхааралтай сонсдог.", look: ["#f9d0ae", "#201a24", 2, "#ffe89a", true] },
+  { id: 7, photo: pexels(19438563), name: "Ж. Билгүүн", specialty: "eye", experience: 5, price: 20000, visits: 410, days: [0, 1, 2, 3, 4, 5, 6], bio: "Хараа шалгалт, нүдний шилний зөвлөгөө.", look: ["#ffd6b8", "#3a2a20", 3, "#c9f0c0", true] },
+  { id: 8, photo: pexels(35914331), name: "Т. Ариунаа", specialty: "pediatric", experience: 14, price: 25000, visits: 1350, days: [0, 1, 2, 3, 4, 5, 6], bio: "Эцэг эхэд ойлгомжтой зөвлөгөө өгдөг.", look: ["#f3c6a2", "#5a2f3a", 1, "#ffd3b6", false] },
 ];
 
 const REVIEW_TEXTS = [
@@ -46,12 +46,34 @@ export const REVIEWS = REVIEW_TEXTS.map(([doctorId, stars, name, text], i) => ({
 }));
 
 export const PRICES = [
-  ["Анхан шатны үзлэг", "38,000 – 70,000₮"],
-  ["Давтан үзлэг (7 хоногт)", "25,000₮"],
-  ["Цусны ерөнхий шинжилгээ", "18,000₮"],
-  ["Хэт авиан оношилгоо", "45,000₮"],
+  ["👩‍⚕️ Үзлэг, зөвлөгөө", null],
+  ["Ерөнхий эмчийн үзлэг *", "20,000₮"],
+  ["Дотор, хүүхэд, шүд, нүд, эмэгтэйчүүдийн үзлэг", "20,000 – 25,000₮"],
+  ["Зүрхний эмчийн үзлэг", "35,000₮"],
+  ["Арьсны эмчийн үзлэг", "25,000₮"],
+  ["🌷 Эмэгтэйчүүд", null],
+  ["Эмчийн зөвлөгөө *", "20,000₮"],
+  ["Мазок шинжилгээ, зөвлөгөө *", "40,000₮"],
+  ["Хэт авиан (ЭХО) оношилгоо *", "45,000₮"],
+  ["Давтан ЭХО *", "25,000₮"],
+  ["Дурангийн шинжилгээ *", "25,000₮"],
+  ["Үзлэг, мазок, ЭХО багц *", "85,000₮"],
+  ["🔬 Шинжилгээ, оношилгоо", null],
+  ["Цусны дэлгэрэнгүй шинжилгээ", "18,000₮"],
+  ["Шээсний ерөнхий шинжилгээ", "10,000₮"],
+  ["Цусан дахь сахар", "8,000₮"],
   ["Зүрхний цахилгаан бичлэг", "20,000₮"],
+  ["Хэвлийн ЭХО", "35,000₮"],
+  ["🦷 Шүд", null],
+  ["Шүдний ломбо", "60,000 – 120,000₮"],
+  ["Шүд авах", "40,000 – 90,000₮"],
   ["Шүдний чулуу цэвэрлэх", "60,000₮"],
+  ["👶 Бусад", null],
+  ["Хараа шалгах", "15,000₮"],
+  ["Тариа, дусал хийх", "10,000 – 25,000₮"],
+  ["📦 Урьдчилан сэргийлэх багц", null],
+  ["Энгийн багц *", "320,000₮"],
+  ["Үндсэн багц *", "890,000₮"],
 ];
 
 export const PHOTOS = [

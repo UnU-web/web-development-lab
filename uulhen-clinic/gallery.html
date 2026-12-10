@@ -16,7 +16,7 @@
     <h1>📷 Эмнэлгийн орчин</h1>
     <div class="tabs" id="places" aria-label="Давхар"></div>
     <div class="toolbar card">
-      <label>Хайх<input type="search" id="q" placeholder="нэр эсвэл шошго"></label>
+      <label>Хайх<input type="search" id="q" placeholder="нэрийг энд бичнэ үү:"></label>
       <label>Эрэмбэ<select id="order"><option value="date">Шинэ нь эхэндээ</option><option value="likes">Like их нь</option></select></label>
       <span id="likes-total"></span>
     </div>
@@ -32,6 +32,7 @@
         <label>Нэр<input name="title" type="text" ><span class="error" data-error="title" aria-live="polite"></span></label>
         <label>Давхар<select name="place"><option>1 давхар</option><option>2 давхар</option><option>3 давхар</option></select><span class="error" data-error="place"></span></label>
         <label>Огноо<input name="date" type="date" ><span class="error" data-error="date" aria-live="polite"></span></label>
+        <label>Зураг<input type="file" name="photo" accept="image/*"></label>
         <button class="btn">Нэмэх</button>
       </form>
     </details>

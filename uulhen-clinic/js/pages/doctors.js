@@ -29,7 +29,6 @@ function render() {
       return `${d.name} ${s.label} ${s.symptom}`.toLowerCase().includes(q);
     })
     .filter((d) => !onlyFav.checked || db.favs.includes(d.id))
-    .filter((d) => !date.value || nextFree(d, date.value).length)
     .sort(SORTS[sort.value](db));
   list.innerHTML = found.length ? found.map((d) => doctorCard(d, db, "", date.value)).join("") : '<p class="empty">☁️ Тохирох эмч олдсонгүй.</p>';
   $("#count").textContent = `${found.length} эмч`;

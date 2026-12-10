@@ -19,7 +19,8 @@ const render = () => {
 bindFavorites(top, render);
 render();
 
-$("#prices").innerHTML = PRICES.map(([name, price]) => `<tr><th scope="row">${name}</th><td>${price}</td></tr>`).join("");
+$("#prices").innerHTML = PRICES.map(([name, price]) => (price === null ? `<tr><th colspan="2"><h3>${name}</h3></th></tr>` : `<tr><th scope="row">${name}</th><td>${price}</td></tr>`)).join("") +
+  `<tr><td colspan="2"><small>* mmarket.mn, enereltmanal.mn, intermed.mn сайтад нийтэлсэн үнэ. Бусад нь баримжаа үнэ.</small></td></tr>`;
 
 // Санал хүсэлтийн form (Лаб 9)
 const form = $("#feedback");

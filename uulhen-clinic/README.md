@@ -2,15 +2,13 @@
 
 Сургалтын төсөл. Эмнэлэг, эмч, сэтгэгдэл, төлбөр бүгд зохиомол.
 
-## Ажиллуулах
-VS Code-д энэ хавтсыг нээж, `index.html` → **Open with Live Server**.
-Файлыг шууд давхар дарж нээвэл JavaScript ажиллахгүй.
+
 
 Тест: `npm test` (Node.js)
 
 - Админ: `admin.html` — admin@uulhen.mn / admin1234
 - Өгөгдөл зөвхөн тухайн хөтчийн localStorage-д хадгалагдана.
-- Бүгдийг эхнээс нь болгох: F12 → Application → Local Storage → `uulhen-db-v2` устгах.
+х.
 
 ## Лаб хаана байна
 

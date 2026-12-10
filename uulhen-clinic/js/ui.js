@@ -83,7 +83,7 @@ export function doctorCard(d, db = load(), badge = "", date = "") {
     <p class="pill">${specialty(d.specialty).icon} ${specialty(d.specialty).label} · ${d.experience} жил</p>
     <p>${stars(average)} <small>${average.toFixed(1)} (${count})</small></p>
     <p><strong>${money(d.price)}</strong></p>
-    <p class="next">${nextFree(d, date).map((s) => `<a class="slot" href="doctor.html?id=${d.id}&date=${s.date}&time=${s.time}">${s.date.slice(5)} <b>${s.time}</b></a>`).join("") || "<small>Ойрын 14 хоногт сул цаг алга</small>"}</p>
+    <p class="next">${nextFree(d, date).map((s) => `<a class="slot" href="doctor.html?id=${d.id}&date=${s.date}&time=${s.time}">${s.date.slice(5)} <b>${s.time}</b></a>`).join("") || (date ? `<small>😴 Энэ өдөр сул цаггүй. <a href="doctor.html?id=${d.id}&date=${date}">Орлох эмч харах</a></small>` : "<small>Сул цаг алга</small>")}</p>
     <a class="btn" href="doctor.html?id=${d.id}">Бүх цагийг үзэх</a>
   </article>`;
 }
@@ -127,11 +127,11 @@ function shell() {
     <header class="top">
       <a class="logo" href="index.html">${mascot("logo-cloud")} <span>Үүлхэн клиник</span></a>
       <nav aria-label="Үндсэн цэс">${NAV.map(([href, label]) => `<a href="${href}" ${href === page ? 'aria-current="page"' : ""}>${label}</a>`).join("")}</nav>
-      <button type="button" id="big-text" class="mini" aria-pressed="false">Аа Том үсэг</button>
+      <button type="button" id="big-text" class="mini" aria-pressed="false">Томруулах</button>
     </header>`);
   document.body.insertAdjacentHTML("beforeend", `
     <footer>
-      <p>☁️ <b>Үүлхэн клиник</b> · Улаанбаатар · Даваа–Бямба 09:00–18:00 · <a href="tel:77001122">7700-1122</a></p>
+      <p>☁️ <b>Үүлхэн клиник</b> · Улаанбаатар · Өдөр бүр 09:00–18:00 · <a href="tel:77001122">7700-1122</a></p>
       <p>🚑 Яаралтай тусламж: <a href="tel:103">103</a> · <a href="admin.html">Админ</a></p>
       <p><small>Сургалтын төсөл: эмнэлэг, эмч, сэтгэгдэл, төлбөр бүгд зохиомол. Зургууд нь Pexels-ийн stock зураг, жинхэнэ эмч нар биш.</small></p>
     </footer>`);

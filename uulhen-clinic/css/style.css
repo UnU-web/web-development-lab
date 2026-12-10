@@ -144,3 +144,5 @@ footer p { margin: .2rem; }
 .slot { background: var(--mint); border: 2px solid var(--ink); border-radius: 12px; padding: 0 .5rem; font-size: .82rem; font-weight: 400; text-decoration: none; }
 .slot:hover { background: var(--butter); }
 dialog { max-height: 92vh; }
+
+.photo img { aspect-ratio: 4 / 3; object-fit: cover; }

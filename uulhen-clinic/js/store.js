@@ -1,14 +1,14 @@
 // "Өгөгдлийн сан": бүх мэдээлэл энэ хөтчийн localStorage-д хадгалагдана.
 import { DOCTORS, REVIEWS, PHOTOS } from "./data.js";
-import { depositFor, isRefundable, slotsFor, toDateString } from "./rules.js";
+import { depositFor, isRefundable, slotsFor, toDateString, onDuty } from "./rules.js";
 
-const KEY = "uulhen-db-v2";
+const KEY = "uulhen-db-v3";
 export const ADMIN = { email: "admin@uulhen.mn", password: "admin1234" };
 
 function nextWorkDate(doctor, from = 2) {
   const d = new Date();
   d.setDate(d.getDate() + from);
-  while (!doctor.days.includes(d.getDay())) d.setDate(d.getDate() + 1);
+  while (!onDuty(doctor, toDateString(d), DOCTORS)) d.setDate(d.getDate() + 1);
   return toDateString(d);
 }
 
@@ -22,7 +22,7 @@ function seed() {
     reviews: REVIEWS,
     photos: PHOTOS,
     users: [],
-    bookings: [sample("UH-1001", DOCTORS[0], "10:00", "Жишээ Болд", "99110000"), sample("UH-1002", DOCTORS[1], "15:00", "Жишээ Сараа", "88220000")],
+    bookings: [sample("UH-1001", DOCTORS[0], "10:00", "Жишээ Bold", "99110000"), sample("UH-1002", DOCTORS[1], "15:00", "Жишээ Saraa", "88220000")],
     blocked: [],
     cart: [],
     feedback: [],
@@ -90,7 +90,7 @@ export const logout = () => update((db) => (db.session = null));
 
 export function freeSlots(doctorId, date) {
   const db = load();
-  return slotsFor(db.doctors.find((d) => d.id === doctorId), date, db.bookings, db.blocked);
+  return slotsFor(db.doctors.find((d) => d.id === doctorId), date, db.bookings, db.blocked, new Date(), db.doctors);
 }
 
 // ===== Сагс =====
@@ -113,7 +113,7 @@ function newCode(db) {
 
 function isFree(db, { doctorId, date, time }) {
   const doctor = db.doctors.find((d) => d.id === doctorId);
-  return slotsFor(doctor, date, db.bookings, db.blocked).some((s) => s.time === time && s.status === "free");
+  return slotsFor(doctor, date, db.bookings, db.blocked, new Date(), db.doctors).some((s) => s.time === time && s.status === "free");
 }
 
 function makeBooking(db, item, person, withDeposit) {

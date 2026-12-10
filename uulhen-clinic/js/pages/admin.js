@@ -2,9 +2,10 @@ import { load, update, ADMIN, adminBook, cancelBooking, finishBooking, doctorByI
 import { $, esc, money, stars, specialty, toast, STATUS, DEPOSIT } from "../ui.js";
 import { initTabs } from "../tabs.js";
 import { SPECIALTIES } from "../data.js";
-import { ratingOf, toDateString } from "../rules.js";
+import { ratingOf, toDateString, onLeave, TIMES } from "../rules.js";
 import { average } from "../utils.js";
 import { slotPicker } from "./slotPicker.js";
+import { readImage } from "../image.js";
 import { checkForm, validateName, validatePhone } from "../validators.js";
 
 const loginForm = $("#admin-login");
@@ -57,9 +58,12 @@ $("#bookings").addEventListener("click", (event) => {
 // ===== Утсаар захиалга =====
 const phoneForm = $("#phone-form");
 let picked = null;
-function phonePicker() {
+function phonePicker(preset = {}) {
   picked = null;
-  slotPicker($("#phone-slots"), Number(phoneForm.elements.doctor.value), (value) => (picked = value));
+  slotPicker($("#phone-slots"), Number(phoneForm.elements.doctor.value), (value) => (picked = value), preset, (id, date, time) => {
+    phoneForm.elements.doctor.value = id;
+    phonePicker({ date, time });
+  });
 }
 phoneForm.elements.doctor.addEventListener("change", phonePicker);
 phoneForm.addEventListener("submit", (event) => {
@@ -83,9 +87,23 @@ function renderSchedule() {
   const date = schedule.elements.date.value;
   const slots = freeSlots(id, date);
   const label = { free: "Сул", taken: "Захиалгатай", blocked: "Хаасан", past: "Өнгөрсөн" };
-  $("#schedule").innerHTML = slots.map((s) => `<button type="button" class="chip ${s.status}" data-time="${s.time}" ${s.status === "free" || s.status === "blocked" ? "" : "disabled"}>${s.time}<br><small>${label[s.status]}</small></button>`).join("") || "<p>Энэ өдөр эмч ажиллахгүй.</p>";
+  $("#schedule").innerHTML = slots.map((s) => `<button type="button" class="chip ${s.status}" data-time="${s.time}" ${s.status === "free" || s.status === "blocked" ? "" : "disabled"}>${s.time}<br><small>${label[s.status]}</small></button>`).join("") || "<p>Энэ өдөр эмч амарна (ээлж эсвэл чөлөө).</p>";
 }
 schedule.addEventListener("change", renderSchedule);
+$("#day-off").addEventListener("click", () => {
+  const doctorId = Number(schedule.elements.doctor.value);
+  const date = schedule.elements.date.value;
+  update((db) => {
+    const leave = onLeave({ id: doctorId }, date, db.blocked);
+    db.blocked = db.blocked.filter((b) => !(b.doctorId === doctorId && b.date === date));
+    if (!leave) TIMES.forEach((time) => db.blocked.push({ doctorId, date, time }));
+  });
+  const db = load();
+  const waiting = db.bookings.filter((b) => b.doctorId === doctorId && b.date === date && b.status === "booked").length;
+  const leave = onLeave({ id: doctorId }, date, db.blocked);
+  toast(leave ? `Чөлөө бүртгэлээ.${waiting ? ` ${waiting} захиалгатай хүнд залгаж мэдэгдэнэ үү!` : ""}` : "Чөлөөг болиуллаа.");
+  renderSchedule();
+});
 $("#schedule").addEventListener("click", (event) => {
   const button = event.target.closest("[data-time]");
   if (!button) return;
@@ -120,11 +138,18 @@ $("#doctor-rows").addEventListener("change", (event) => {
 
 const doctorForm = $("#doctor-form");
 doctorForm.elements.specialty.innerHTML = SPECIALTIES.map((s) => `<option value="${s.id}">${s.label}</option>`).join("");
-doctorForm.addEventListener("submit", (event) => {
+doctorForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!checkForm(doctorForm, { name: (v) => (v.trim().length < 2 ? "Нэр оруулна уу." : "") })) return;
   const { name, specialty: spec, experience, price } = Object.fromEntries(new FormData(doctorForm));
-  update((db) => db.doctors.push({ id: Math.max(...db.doctors.map((d) => d.id)) + 1, name: name.trim(), specialty: spec, experience: Number(experience), price: Number(price), visits: 0, days: [1, 2, 3, 4, 5], bio: "Манай шинэ эмч.", look: ["#ffd9c0", "#3a2a20", db.doctors.length % 4, "#b8ead9", false] }));
+  const file = doctorForm.elements.photo.files[0];
+  let photo = "";
+  try {
+    if (file) photo = await readImage(file);
+  } catch {
+    return toast("Зургийг уншиж чадсангүй. JPG эсвэл PNG сонгоно уу.");
+  }
+  update((db) => db.doctors.push({ id: Math.max(...db.doctors.map((d) => d.id)) + 1, name: name.trim(), photo, specialty: spec, experience: Number(experience), price: Number(price), visits: 0, days: [0, 1, 2, 3, 4, 5, 6], bio: "Манай шинэ эмч.", look: ["#ffd9c0", "#3a2a20", db.doctors.length % 4, "#b8ead9", false] }));
   doctorForm.reset();
   renderDoctors();
   toast("Эмч нэмэгдлээ.");
